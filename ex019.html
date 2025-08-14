@@ -1,0 +1,54 @@
+<!DOCTYPE html> <!-- Define o tipo do documento como HTML5 -->
+<html lang="pt-br"> <!-- Inicia o documento HTML e define o idioma como português do Brasil -->
+<head>
+    <meta charset="UTF-8"> <!-- Define a codificação de caracteres como UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Responsividade para dispositivos móveis -->
+    <title>Calculadora</title> <!-- Título da página exibido na aba do navegador -->
+    <!-- Importa o CSS do Bootstrap para estilização -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container"> <!-- Início do corpo da página com classe de container do Bootstrap -->
+    <form class="form m-2"> <!-- Formulário com margens do Bootstrap -->
+        <label class="form-label">Valor A</label> <!-- Rótulo para o primeiro valor -->
+        <input class="form-control" type="number" id="v1"/> <!-- Campo para digitar o valor A -->
+        <label class="form-label">Valor B</label> <!-- Rótulo para o segundo valor -->
+        <input class="form-control" type="number" id="v2"/> <!-- Campo para digitar o valor B -->
+        <label class="form-label">Operação</label> <!-- Rótulo para o seletor de operação -->
+        <select class="form-select" id="oper"> <!-- Seletor de operação matemática -->
+           <option>Soma</option> <!-- Opção de soma -->
+           <option>Subtração</option> <!-- Opção de subtração -->
+           <option>Multiplicação</option> <!-- Opção de multiplicação -->
+           <option>Divisão</option> <!-- Opção de divisão -->
+           <option>Exponencial</option> <!-- Opção de exponencial -->
+        </select>
+        <!-- Botão para calcular, chama a função calcular() ao ser clicado -->
+        <button type="button" class="btn btn-primary mt-2" onclick="calcular()">Calcular</button>
+    </form>
+    <!-- Div para exibir o resultado da operação -->
+    <div class="alert alert-success" id="resp">O resultado é: </div>
+
+    <!-- Importa o arquivo externo com as funções matemáticas -->
+    <script src="JavaScript/ex002.js"></script>
+    <script>
+        // Função chamada ao clicar no botão "Calcular"
+        const calcular = () => {
+            // Obtém os valores dos campos de entrada e converte para número
+            const a = Number(document.getElementById("v1").value);
+            const b = Number(document.getElementById("v2").value);
+            // Obtém o índice da operação selecionada
+            const oper = document.getElementById("oper").selectedIndex;
+            let resultado; // Variável para armazenar o resultado
+            // Executa a operação correspondente ao índice selecionado
+            switch (oper) {
+                case 0: resultado = somar(a, b); break; // Soma
+                case 1: resultado = subtrair(a, b); break; // Subtração
+                case 2: resultado = multiplicar(a, b); break; // Multiplicação
+                case 3: resultado = dividir(a, b); break; // Divisão
+                case 4: resultado = exponencial(a, b); break; // Exponencial
+            }
+            // Exibe o resultado na div com id "resp"
+            document.getElementById("resp").innerHTML = `O resultado é: ${resultado}`;
+        }
+    </script>
+</body>
+</html>
