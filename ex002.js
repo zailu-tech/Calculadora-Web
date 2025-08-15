@@ -13,8 +13,8 @@ function multiplicar (a, b){
 function dividir (a, b){
     if (b == 0){
         alert('Divisão por zero não é permitida.')
-        return a / b;
     }
+     return a / b;
 }
 
 function exponencial (a, b){
